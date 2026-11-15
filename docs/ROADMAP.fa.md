@@ -98,3 +98,7 @@
 - [ ] ۱۶.۱ ‏`add migration --name=<Name>` در رجیستری مشترک CLI و MCP (R-J23، ‏AC-69)؛ اول طرح بدهد، فقط فایل migration ‏EF را بسازد و به‌روزرسانی پایگاه‌داده را به میزبان سرویس بسپارد.
 - ۱۵.۹ (تازه، انجام شد) ‏`move_code`، `add_composition`، `describe_module`، `describe_settings`، DA-AD01 تا DA-AD06 (R-K1 تا R-K4، AC-54 تا AC-57) روی Catalog و Customer و Order و Invoice ثابت شد.
 - ۱۵.۲ انجام شد به‌صورت `scaffold_adapter`؛ بررسی هر کلید تنظیماتِ بدون اسکیما هم با DA-AD07 انجام می‌شود.
+
+### به‌روزرسانی فاز ۱۵ (۲۰۲۶-۱۱-۱۶)
+
+عملیات مخصوص کامپوزیشن (`describe_module`، `describe_settings`، `add_composition`، `split_registration`، `scaffold_adapter`) قرار است به نفع ابزار تحویل خود سازمان که مالک جریان کامپوزیشن است **منسوخ** شوند؛ یک نسخه آن‌ها را با هشدار منسوخ‌شدن به‌عنوان alias نگه می‌دارد و نسخهٔ بعد حذفشان می‌کند. عملیات عمومی (`move_code`، `migrate_framework`، `add_adapter`، قاعده‌های doctor از DA-AD01 تا 09) می‌مانند. کلیدهای profile مخصوص سازمان که فقط به عملیات منسوخ خدمت می‌کردند در همان گام از profile حذف می‌شوند. (در خدمت D-40 و R-F2: ابزار عمومی می‌ماند.)

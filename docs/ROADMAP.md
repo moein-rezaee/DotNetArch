@@ -166,3 +166,7 @@ Planned. The cross-repository steps live in the organisation's Composition Migra
 
 ## Phase 16 - Database schema operations
 - [ ] 16.1 `add migration --name=<Name>` in the shared CLI/MCP registry (R-J23, AC-69); plan first, write the EF migration only, and leave database updates to the service host.
+
+### Phase 15 update (2026-11-16)
+
+The composition-specific operations (`describe_module`, `describe_settings`, `add_composition`, `split_registration`, `scaffold_adapter`) are planned to be **deprecated** in favour of the organisation's own delivery tooling, which owns the composition flow; one release keeps them as aliases with a deprecation warning, the next removes them. The general operations (`move_code`, `migrate_framework`, `add_adapter`, the doctor rules DA-AD01..09) stay. Organisation-specific profile keys that only served the deprecated operations are removed from the profile in the same step. (Serves D-40 and R-F2: the tool stays general.)
