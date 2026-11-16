@@ -13,7 +13,7 @@ namespace DotNetArch.Core.Operations;
 /// </summary>
 internal static partial class AdapterOperations
 {
-    public static OperationDefinition SplitRegistration { get; } = new(
+    public static OperationDefinition SplitRegistration { get; } = Deprecation.Mark(new(
         "split_registration",
         "Move the statements of the shared Infrastructure registration method that belong to one adapter into that adapter's registration method. A statement belongs to the adapter when it names a type declared in the adapter project. The moved statements keep their order and are placed before the final return of the adapter method; the usings of the source file are copied to the adapter file. A local variable shared between moved and kept statements is listed as manual. Plan first; writes only with apply.",
         OperationKind.Mutating,
@@ -25,7 +25,7 @@ internal static partial class AdapterOperations
             new OperationParameter("method", "Name of the shared registration method (default: the first Add...Infrastructure method)."),
             new OperationParameter("also", "Comma-separated texts (an Add... extension method of a kit, a service name in quotes) that also make a statement belong to the adapter, though it names no type of its project. A statement that contains the text moves."),
         },
-        RunSplitRegistration);
+        RunSplitRegistration));
 
     private static OperationResult RunSplitRegistration(OperationRequest request)
     {

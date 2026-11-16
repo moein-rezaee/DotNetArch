@@ -60,3 +60,23 @@ public sealed record OperationDefinition(
     OperationKind Kind,
     IReadOnlyList<OperationParameter> Parameters,
     Func<OperationRequest, OperationResult> Run);
+
+/// <summary>
+/// Marks an operation as deprecated (Phase 15 update, 2026-11-16): the composition flow is owned by the organisation's own delivery tooling. The
+/// operation keeps working for one release as an alias, its description starts with the notice and every run starts with a warning line.
+/// The notice names no organisation; the pointer to a specific tool lives in the docs and the changelog.
+/// </summary>
+internal static class Deprecation
+{
+    public const string Notice = "deprecated: the composition flow is owned by your organisation's delivery tooling; this operation is kept for one release and then removed";
+
+    public static OperationDefinition Mark(OperationDefinition operation) => operation with
+    {
+        Description = $"DEPRECATED ({Notice}). {operation.Description}",
+        Run = request =>
+        {
+            var result = operation.Run(request);
+            return result with { Text = $"warning: {operation.Name} is {Notice}.\n{result.Text}" };
+        },
+    };
+}

@@ -1,6 +1,7 @@
 # تغییرات
 
 ## 2.0.0 (منتشرنشده)
+- منسوخ (یک انتشار، سپس حذف): ‏`describe_module`، ‏`describe_settings`، ‏`add_composition`، ‏`split_registration`، ‏`scaffold_adapter`. همچنان کار می‌کنند؛ توضیحشان با `DEPRECATED` شروع می‌شود و هر اجرا هشدار چاپ می‌کند. جریان کامپوزیشن را ابزار تحویل سازمان اداره می‌کند (Corevia: ‏`connectcore composition describe-module|describe-settings|catalog-refresh`).
 - mapperهای entity در `Application/Features/<Plural>/Mappings` می‌مانند؛ تشخیص DTO بر اساس نوع دادهٔ تعریف‌شده است، نه متدهای extension مثل `ToDto` (‏R-I4، ‏AC-29).
 - میزبان‌های Api تولیدشده نام enum را می‌پذیرند (R-K16، ‏AC-68).
 - بخش پروفایل `database` (R-K15): Kit ‏DatabaseConnection جای کد اتصال خود قالب را می‌گیرد.

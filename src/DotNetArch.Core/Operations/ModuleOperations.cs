@@ -19,19 +19,19 @@ internal static partial class ModuleOperations
 
     private static readonly string[] Secrets = { "password", "secret", "token", "apikey", "api_key", "connectionstring", "privatekey" };
 
-    public static OperationDefinition DescribeModule { get; } = new(
+    public static OperationDefinition DescribeModule { get; } = Deprecation.Mark(new(
         "describe_module",
         "Write module.yaml from the code: the ports (interfaces under Ports folders), the adapters (projects <App>.Infrastructure.<System>) with their package, registration method, the ports they implement and the configuration keys they read, the layers (HttpApi, Mcp, Cli, HttpApi.Client, Contracts) and the composition project with its selector key. Derived only; run it again after a change. Plan first; writes only with apply.",
         OperationKind.Mutating,
         new[] { new OperationParameter("path", "Repository root (default: current folder).", Positional: true, Default: "@cwd") },
-        RunDescribeModule);
+        RunDescribeModule));
 
-    public static OperationDefinition DescribeSettings { get; } = new(
+    public static OperationDefinition DescribeSettings { get; } = Deprecation.Mark(new(
         "describe_settings",
         "Write settings.schema.json next to every project that declares options classes (a class named ...Options with settable properties and a section name: a SectionName constant or the GetSection bound to it). JSON Schema 2020-12 with additionalProperties false; a property that looks like a secret is marked writeOnly. Classes whose section cannot be found are listed as manual. Derived only. Plan first; writes only with apply.",
         OperationKind.Mutating,
         new[] { new OperationParameter("path", "Repository root (default: current folder).", Positional: true, Default: "@cwd") },
-        RunDescribeSettings);
+        RunDescribeSettings));
 
     // ------------------------------------------------------------------------------------------------------------------------------
 

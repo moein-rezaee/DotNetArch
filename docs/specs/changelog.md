@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2.0.0 (unreleased)
+- Deprecated (one release, then removed): `describe_module`, `describe_settings`, `add_composition`, `split_registration`, `scaffold_adapter`. They keep working; their description starts with `DEPRECATED` and every run prints a warning. The composition flow is owned by the organisation's delivery tooling (Corevia: `connectcore composition describe-module|describe-settings|catalog-refresh`).
 - Keep generated entity mappers under `Application/Features/<Plural>/Mappings`; classify DTOs by declared data types, not extension methods such as `ToDto` (R-I4, AC-29).
 - Generated Api hosts accept enum names (R-K16, AC-68).
 - Profile part `database` (R-K15): the DatabaseConnection Kit replaces the template's own connection code.

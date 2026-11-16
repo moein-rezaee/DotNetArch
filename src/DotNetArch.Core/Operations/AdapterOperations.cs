@@ -41,7 +41,7 @@ internal static partial class AdapterOperations
         },
         RunMoveCode);
 
-    public static OperationDefinition AddComposition { get; } = new(
+    public static OperationDefinition AddComposition { get; } = Deprecation.Mark(new(
         "add_composition",
         "Create the composition project of a module: <App>.Composition references the module's Infrastructure project and the named adapter projects and offers Add<Module>Composition(), which registers Infrastructure and then the adapter selected by a configuration key (the first adapter listed is the default). The call sites of Add<...>Infrastructure outside Infrastructure are rewritten to it and their projects reference the new one. The adapter registration method is found in each adapter's DependencyInjection file. Plan first; writes only with apply.",
         OperationKind.Mutating,
@@ -56,7 +56,7 @@ internal static partial class AdapterOperations
             new OperationParameter("always", "Comma-separated adapter names that are registered whatever the selector says (an adapter that calls another module: it has no alternative until an in-process or event adapter exists)."),
             new OperationParameter("regenerate", "Rewrite DependencyInjection.cs of an existing composition project (the file is generated) and add the references to adapters it does not reference yet; call sites are left as they are.", ParameterType.Flag),
         },
-        RunAddComposition);
+        RunAddComposition));
 
     // ------------------------------------------------------------------------------------------------------------------------------
 

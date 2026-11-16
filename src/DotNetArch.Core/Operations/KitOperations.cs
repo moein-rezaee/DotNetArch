@@ -43,7 +43,7 @@ internal static class KitOperations
         },
         RunAddProvider);
 
-    private static OperationDefinition AddAdapter { get; } = new(
+    private static OperationDefinition AddAdapter { get; } = Deprecation.Mark(new(
         "scaffold_adapter",
         "Add an adapter package to a Kit area (Corevia.Kit.<Kit>.Adapters.<Adapter>): the same as scaffold_provider with the vocabulary of the composition model (the word provider is retired; an adapter implements a port). Project, DI extension, reference from the test project, entry in Corevia.Kit.packages.proj and the lists in the docs. Plan first; writes only with apply.",
         OperationKind.Mutating,
@@ -55,7 +55,7 @@ internal static class KitOperations
             new OperationParameter("description", "One sentence: what the adapter talks to.", Required: true),
             new OperationParameter("description_fa", "The same sentence in Persian (defaults to the English one)."),
         },
-        request => RunAddProvider(request, "scaffold_adapter", "Adapters", "adapter"));
+        request => RunAddProvider(request, "scaffold_adapter", "Adapters", "adapter")));
 
     private static OperationResult RunNewKit(OperationRequest request)
     {
