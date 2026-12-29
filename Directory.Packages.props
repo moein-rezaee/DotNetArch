@@ -6,7 +6,7 @@
 
   <ItemGroup>
     <!-- source link: debuggable, reproducible packages -->
-    <GlobalPackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" />
+    <GlobalPackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
   </ItemGroup>
 
   <ItemGroup>
